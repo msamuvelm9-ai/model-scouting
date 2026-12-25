@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Scouting: apply with your height and photos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#14213d;--soft:#56607a;--gold:#8a5d0c;--line:#d5d9e2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1526;--card:#17213a;--ink:#eef0f6;--soft:#aab2c8;--gold:#e0b45c;--line:#303b59;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,.brand{font-family:"Bodoni Moda",Georgia,serif;line-height:1.15}
+.wrap{max-width:960px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:1.4rem;font-weight:700}
+a{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 110px;gap:24px;padding:64px 0}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);margin:0 0 16px}
+h2{font-size:2rem;margin:0 0 12px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;padding:14px 28px;font:600 1rem Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.6}
+.ruler{border-right:2px solid var(--gold);background:repeating-linear-gradient(var(--gold) 0 1px,transparent 1px 14px) right/18px 100% no-repeat;display:flex;flex-direction:column;justify-content:space-between;color:var(--soft);font-size:.85rem}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.steps li{margin-bottom:8px}
+form{background:var(--card);border:1px solid var(--line);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+label{display:block;font-weight:600}
+input,select,textarea{width:100%;margin-top:6px;padding:11px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+input[type=checkbox]{width:auto;margin-right:8px}
+.full{grid-column:1/-1}
+small{display:block;color:var(--soft);font-weight:400}
+.preview{width:100%;height:220px;object-fit:cover;margin-top:8px;display:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{padding:32px 0;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="brand">Model Scouting</span><a href="#apply">Apply now</a></nav>
+<header class="hero">
+<div><h1>Your next casting starts with three honest photos</h1>
+<p>Send your height, measurements and natural photos. Our scouts review them for fashion, commercial and runway work. Applying is free.</p>
+<a class="btn" href="#apply">Start your application</a></div>
+<div class="ruler" aria-hidden="true"><span>190 cm</span><span>180 cm</span><span>170 cm</span><span>160 cm</span><span>150 cm</span></div>
+</header>
+<section><h2>How scouting works</h2>
+<ol class="steps"><li>Fill in your details and upload three photos.</li><li>Our team reviews your application.</li><li>If there is a fit, we contact you by email to arrange a meeting.</li></ol></section>
+<section><h2>Photo guide</h2>
+<p>Use daylight and a plain wall. Wear fitted everyday clothes, with little or no makeup and no filters. Send a face close-up, a full-length front view and a side profile.</p>
+<p><strong>Stay safe:</strong> we never charge a fee and never ask for nude or swimwear photos.</p></section>
+<section id="apply"><h2>Apply</h2>
+<p>Applicants must be 18 or older.</p>
+<form id="f">
+<label>Full name<input name="name" required autocomplete="name"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+<label>City<input name="city" required></label>
+<label>Age<input name="age" type="number" min="18" max="80" required></label>
+<label>Gender<select name="gender" required><option value="">Choose</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option></select></label>
+<label>Height in cm<input name="height" id="h" type="number" min="120" max="230" required><small id="ft">Feet and inches appear here</small></label>
+<label>Weight in kg (optional)<input name="weight" type="number" min="30" max="200"></label>
+<label>Chest, waist, hips in cm (optional)<input name="measurements" placeholder="86-64-90"></label>
+<label>Instagram (optional)<input name="instagram"></label>
+<label>Face close-up<input type="file" name="face" accept="image/*" required><img class="preview" alt="Face photo preview"></label>
+<label>Full length<input type="file" name="full" accept="image/*" required><img class="preview" alt="Full-length photo preview"></label>
+<label>Side profile<input type="file" name="side" accept="image/*" required><img class="preview" alt="Profile photo preview"></label>
+<label class="full">About you (optional)<textarea name="about" rows="3" maxlength="1000"></textarea></label>
+<label class="full"><input type="checkbox" name="consent" required>I am 18 or older, these photos are of me, and I agree to them being stored to assess my application.</label>
+<div class="full"><button class="btn">Send application</button><p id="msg" role="status"></p></div>
+</form></section>
+<footer>Model Scouting. To have your application deleted, email <a href="mailto:hello@example.com">hello@example.com</a>.</footer>
+</div>
+<script>
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=f.querySelector('button');
+document.getElementById('h').oninput=e=>{const i=Math.round(e.target.value/2.54);document.getElementById('ft').textContent=i?`${Math.floor(i/12)} ft ${i%12} in`:''};
+f.querySelectorAll('[type=file]').forEach(x=>x.onchange=()=>{const p=x.nextElementSibling;if(x.files[0]){p.src=URL.createObjectURL(x.files[0]);p.style.display='block'}});
+async function shrink(file){
+  const b=await createImageBitmap(file),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
+  c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+}
+f.onsubmit=async e=>{
+  e.preventDefault();btn.disabled=true;msg.textContent='Sending your application…';
+  try{
+    const d=new FormData(f);
+    for(const k of ['face','full','side'])d.set(k,await shrink(d.get(k)),k+'.jpg');
+    const r=await fetch('/api/apply',{method:'POST',body:d});
+    if(!r.ok)throw 0;
+    f.reset();f.querySelectorAll('.preview').forEach(p=>p.style.display='none');
+    msg.textContent='Application sent. We will email you if there is a fit.';
+  }catch{msg.textContent='Your application was not sent. Check your connection, use JPG or PNG photos, and try again.'}
+  btn.disabled=false;
+};
+</script>
+</body>
+</html>
