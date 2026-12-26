@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk to our assistant</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-content: center;
+      padding: 24px;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Talk to our assistant</h1>
+    <p>Use the button in the corner of the page to start.</p>
+  </main>
+
+  <!-- Dograh Widget -->
+  <script>
+    (function(d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = 'https://app.dograh.com/embed/dograh-widget.js?token=emb_Uw7xUFGq2cnMFsNRkcglRQW4HelaxbgU9g8JnP5qfDA&environment=production&apiEndpoint=https://api.dograh.com';
+      // Available in your prompts as {{initial_context.page_url}} and {{initial_context.today}}
+      js.setAttribute('data-dograh-context', JSON.stringify({
+        page_url: window.location.origin + window.location.pathname,
+        today: new Date().toLocaleDateString('en-CA') // visitor's local date, YYYY-MM-DD
+      }));
+      js.async = true;
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'dograh-widget'));
+  </script>
+</body>
+</html>
